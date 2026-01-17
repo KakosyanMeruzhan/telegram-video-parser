@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>BJJ Video Library</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎬 BJJ Video Library</h1>
+            <p class="subtitle">Найдите видео с техниками бразильского джиу-джитсу</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Поиск видео..." 
+                    autocomplete="off"
+                >
+                <button id="searchButton" class="search-button">🔍</button>
+            </div>
+        </div>
+
+        <div class="categories-section">
+            <h2>Категории</h2>
+            <div id="categoriesContainer" class="categories-container">
+                <div class="loading">Загрузка категорий...</div>
+            </div>
+        </div>
+
+        <div class="videos-section">
+            <div class="section-header">
+                <h2>Видео</h2>
+                <button id="reloadButton" class="reload-button">🔄 Обновить</button>
+            </div>
+            <div id="videosContainer" class="videos-container">
+                <div class="loading">Загрузка видео...</div>
+            </div>
+        </div>
+
+        <div id="errorMessage" class="error-message" style="display: none;"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
+
